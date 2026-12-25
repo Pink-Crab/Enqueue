@@ -199,7 +199,7 @@ Enqueue::style('my_style')
     ->register();
 
 // Rendered as
-// <link href="[.css/bootstrap.min.css](http://www.site.com/my-style.css)" rel="stylesheet" type="text/css" key="value">
+// <link href="http://www.site.com/my-style.css" rel="stylesheet" type="text/css" key="value">
 ```
 or
 
