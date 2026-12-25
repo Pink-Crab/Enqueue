@@ -1,4 +1,4 @@
-name: WP 6.6 [PHP8.0-8.4] Tests
+name: WP 7.0 [PHP8.2-8.4] Tests
 
 on:
   push:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       matrix:
         operating-system: [ubuntu-latest]
-        php-versions: ['8.0', '8.1', '8.2', '8.3', '8.4']
+        php-versions: ['8.2', '8.3', '8.4']
     runs-on: ${{ matrix.operating-system }}
     services:
       mysql-service:
@@ -52,12 +52,12 @@ jobs:
         run: >
           rm -rf composer.lock
           && composer clearcache
-          && composer require php-stubs/wordpress-stubs:6.6.* --dev --no-update
-          && composer require roots/wordpress:6.6.* --dev --no-update
-          && composer require wp-phpunit/wp-phpunit:6.6.* --dev --no-update
+          && composer require php-stubs/wordpress-stubs:7.0.* --dev --no-update
+          && composer require roots/wordpress:7.0.* --dev --no-update
+          && composer require wp-phpunit/wp-phpunit:7.0.* --dev --no-update
           && composer update --no-cache
 
-      - name: Run Tests on WP6.6
+      - name: Run Tests on WP7.0
         env:
           environment_github: true
         run: composer all
