@@ -36,7 +36,7 @@ class Enqueue {
 	 * The handle to enqueue the script or style with.
 	 * Also used for any localised variables.
 	 *
-	 * @var string
+	 * @var non-empty-string
 	 */
 	protected $handle;
 
@@ -57,7 +57,7 @@ class Enqueue {
 	/**
 	 * Dependencies which must be loaded prior.
 	 *
-	 * @var array<int, string>
+	 * @var array<int, non-empty-string>
 	 */
 	protected $deps = array();
 
@@ -178,8 +178,8 @@ class Enqueue {
 	/**
 	 * Creates an Enqueue instance.
 	 *
-	 * @param string $handle
-	 * @param string $type
+	 * @param non-empty-string $handle
+	 * @param string           $type
 	 */
 	public function __construct( string $handle, string $type ) {
 		$this->handle = $handle;
@@ -189,7 +189,7 @@ class Enqueue {
 	/**
 	 * Creates a static instance of the Enqueue class for a script.
 	 *
-	 * @param string $handle
+	 * @param non-empty-string $handle
 	 * @return self
 	 */
 	public static function script( string $handle ): self {
@@ -199,7 +199,7 @@ class Enqueue {
 	/**
 	 * Creates a static instance of the Enqueue class for a style.
 	 *
-	 * @param string $handle
+	 * @param non-empty-string $handle
 	 * @return self
 	 */
 	public static function style( string $handle ): self {
@@ -224,7 +224,7 @@ class Enqueue {
 	 * @return self
 	 */
 	public function deps( string ...$deps ): self {
-		$this->deps = array_values( $deps );
+		$this->deps = array_values( array_filter( $deps, static fn( string $dep ): bool => '' !== $dep ) );
 		return $this;
 	}
 
@@ -613,7 +613,7 @@ class Enqueue {
 
 		\wp_register_script(
 			$this->handle,
-			$this->inline === true ? '' : $this->src,
+			$this->inline === true || '' === $this->src ? false : $this->src,
 			$this->deps,
 			$this->ver,
 			$this->footer

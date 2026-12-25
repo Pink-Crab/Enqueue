@@ -7,10 +7,10 @@
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/Enqueue?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/Enqueue)
 
-[![WP 6.6 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_6_6.yaml/badge.svg)](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_6_6.yaml)
-[![WP 6.7 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_6_7.yaml/badge.svg)](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_6_7.yaml)
-[![WP 6.8 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_6_8.yaml/badge.svg)](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_6_8.yaml)
-[![WP 6.9 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_6_9.yaml)
+[![WP 6.9 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_6_9.yaml)
+[![WP 7.0 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_7_0.yaml)
+[![WP 7.1 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_7_1.yaml)
+[![WP 7.2 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/Enqueue/actions/workflows/WP_7_2.yaml)
 
 [![codecov](https://codecov.io/gh/Pink-Crab/Enqueue/branch/master/graph/badge.svg?token=9O27LAKVWI)](https://codecov.io/gh/Pink-Crab/Enqueue)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/Enqueue/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/Enqueue/?branch=master)
@@ -630,6 +630,7 @@ public function script_type( string $script_type ): self
 This obviously can be passed around between different classes/functions
 
 ### Changelog ###
+* 1.5.1 - Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2. Inline scripts are registered with `false` as the source rather than an empty string, and empty dependencies are ignored.
 * 1.5.0 - Drop PHP 7.x, require PHP 8.0+. Modernise the tooling chain (PHPStan 2.x at level max, PHPUnit 8|9, WPCS 3.x, phpunit-polyfills widened to include v4, symfony/var-dumper + css-selector + dom-crawler unpinned). Replace the WP 5.9/6.0/6.1 workflows with the WP 6.6-6.9 matrix (PHP 8.0-8.4, `mysql:8.4`) using `codecov/codecov-action@v4`. Suppress the WP 6.8 `wp_is_block_theme` early-call notice in `tests/wp-config.php`. Guard `latest_version()` against null src (avoids PHP 8 TypeError). Narrow `strtotime()` argument when the `Last-Modified` header is returned as a list. Swap the `trigger_error( …, E_USER_DEPRECATED )` in the legacy `lastest_version()` alias for `_deprecated_function()` so WP_UnitTestCase can track the deprecation properly. Drop the `Codeclimate Maintainability` badge from the README. **Swap direct curl for `wp_remote_head()`** in `does_file_exist()` / `latest_version()` so consumers can filter the HTTP layer and tests can mock via `pre_http_request`. **New features:** `translations()` wraps `wp_set_script_translations()`; `with_code()` attaches inline JS via `wp_add_inline_script()`; `with_style()` attaches inline CSS via `wp_add_inline_style()`; `for_block_editor()` defers registration to `enqueue_block_editor_assets`; `for_block_style( $block_name )` wraps `wp_enqueue_block_style()`; `register_only()` registers without enqueueing; `block_json()` wraps `register_block_type_from_metadata()`. **`defer()` / `async()` repurposed** to use the dep-aware `wp_script_add_data( $handle, 'strategy', … )` API (WP 6.3+) instead of splatting attributes through the `script_loader_tag` filter — runtime behaviour unchanged for consumers, rendering now handled by WP core.
 * 1.4.0 - Dev dependency bumps to support WP 6.1.
 * 1.3.0 - Updated for php8, includes setting of custom script types, renamed lastest_version() to latest_version() and set deprecation notice.
